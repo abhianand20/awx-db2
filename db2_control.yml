@@ -1,0 +1,14 @@
+- hosts: db2-host
+  gather_facts: no
+
+  vars:
+    container_name: db2_cont2
+
+  tasks:
+    - name: Stop DB2 container
+      command: docker stop {{ container_name }}
+      when: action == "stop"
+
+    - name: Start DB2 container
+      command: docker start {{ container_name }}
+      when: action == "start"
