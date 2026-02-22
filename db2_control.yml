@@ -6,9 +6,9 @@
 
   tasks:
     - name: Stop DB2 container
-      command: docker stop {{ container_name }}
+      command: /opt/homebrew/bin/docker stop {{ container_name }}
       when: action == "stop"
 
     - name: Start DB2 container
-      command: docker start {{ container_name }}
+      command: /opt/homebrew/bin/docker start {{ container_name }}
       when: action == "start"
